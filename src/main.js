@@ -4,11 +4,16 @@ import { mountBackgammon } from "./backgammon.js"
 import { mountSolitaire } from "./solitaire.js"
 import { mountTicTacToe } from "./tictactoe.js"
 import { mountPLO } from "./plo.js"
+import { mountChessPuzzles } from "./chesspuzzles.js"
+import { mountPuzzles } from "./sgtpuzzles.js"
+import { mountQuiz } from "./quiz.js"
+import { mountLudo } from "./ludo.js"
+import { mountRacer } from "./racer.js"
 import { fillIcons, icon } from "./icons.js"
 import { SECTIONS, FRESH } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer }
   const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
   const matrix = document.querySelector(".matrix")

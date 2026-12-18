@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle</title>
+<link rel="stylesheet" href="../kidoobi.css">
+<style>
+html,body{margin:0;height:100%;background:var(--bg-100);color:var(--ink);font-family:var(--font-sans)}
+main{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:8px;gap:8px}
+#gamemenu{font-size:14px;font-weight:700}
+#gamemenu ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+#gamemenu li{position:relative;cursor:default}
+#gamemenu li[role=separator]{flex:1}
+#gamemenu li>*{display:block;padding:8px 12px;border-radius:var(--radius-md);background:var(--bg-300);border:1px solid var(--line)}
+#gamemenu li li>*{background:none;border:0;border-radius:6px}
+#gamemenu :disabled{opacity:.45}
+#gamemenu li>:hover:not(:disabled),#gamemenu li>.focus-within{background:var(--line)}
+#gamemenu ul ul{display:none;position:absolute;top:100%;left:0;flex-direction:column;gap:0;background:var(--bg-200);border:1px solid var(--line);border-radius:var(--radius-md);padding:4px;z-index:50;box-shadow:var(--shadow-panel)}
+#gamemenu ul ul.left{left:inherit;right:0}
+#gamemenu li li{white-space:nowrap;text-align:left}
+#gamemenu ul ul ul{top:0;left:100%}
+#gamemenu ul ul ul.left{left:inherit;right:100%}
+#gamemenu :hover>ul,#gamemenu .focus-within>ul{display:flex}
+#gamemenu button{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;text-align:inherit;width:100%;cursor:pointer}
+#gamemenu .tick{appearance:none;-webkit-appearance:none;margin:initial;font:inherit}
+#gamemenu .tick::before{content:"\2713"}
+#gamemenu .tick:not(:checked){color:transparent}
+#gamemenu li>div:after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;vertical-align:-2px}
+#gamemenu li li>div:after{border-top-color:transparent;border-left-color:currentColor;float:right;margin-top:4px}
+#specific,#random,#save,#load{display:none}
+#puzzlecanvascontain{height:calc(100vh - 76px);position:relative}
+#resizable{position:relative;margin:0 auto}
+#puzzlecanvas{display:block;width:100%;background-color:#ebe5f5;font-family:var(--font-sans);border-radius:var(--radius-md)}
+#statusbar{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:1.4em;padding:2px 8px;color:var(--ink-muted);font-size:14px}
+#statusbar:empty{display:none}
+#resizehandle,#permalinks{display:none}
+#dlgdimmer{position:fixed;inset:0;background:#000;opacity:.5;z-index:99}
+#dlgform{position:absolute;top:8vh;left:8vw;right:8vw;background:var(--bg-200);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;z-index:100;box-shadow:var(--shadow-panel)}
+#dlgform input,#dlgform select{font:inherit;background:var(--bg-000);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#dlgform input[type=button],#dlgform button{background:var(--accent);color:var(--on-accent);border:0;font-weight:700;padding:8px 14px;cursor:pointer}
+#apology{display:none}
+</style>
+</head><body>
+<main id="puzzle">
+<form id="gamemenu"><ul>
+  <li><div tabindex="0">Game<ul>
+    <li><button type="button" id="specific">Enter game ID</button></li>
+    <li><button type="button" id="random">Enter random seed</button></li>
+    <li><button type="button" id="save">Download save file</button></li>
+    <li><button type="button" id="load">Upload save file</button></li>
+    <li><button type="button" id="prefs">Preferences</button></li>
+  </ul></div></li>
+  <li><div tabindex="0">Type<ul role="menu" id="gametype"></ul></div></li>
+  <li role="separator"></li>
+  <li><button type="button" id="new">New</button></li>
+  <li><button type="button" id="restart">Restart</button></li>
+  <li><button type="button" id="undo">Undo</button></li>
+  <li><button type="button" id="redo">Redo</button></li>
+  <li><button type="button" id="solve">Solve</button></li>
+</ul></form>
+<div id="puzzlecanvascontain">
+  <div id="resizable">
+    <canvas id="puzzlecanvas" tabindex="0"></canvas>
+    <div id="statusbar"></div>
+    <svg id="resizehandle" width="10" height="10"></svg>
+  </div>
+</div>
+<p id="permalinks"><a id="permalink-desc">id</a> <a id="permalink-seed">seed</a></p>
+</main>
+<div id="apology"></div>
+<script>
+const ok = ["mines","net","bridges","loopy","solo","lightup","keen","towers","pattern","untangle","signpost","tents","fifteen"]
+const p = new URLSearchParams(location.search).get("p")
+const s = document.createElement("script"); s.defer = true; s.src = (ok.includes(p) ? p : "mines") + ".js"
+document.body.append(s)
+</script>
+</body></html>

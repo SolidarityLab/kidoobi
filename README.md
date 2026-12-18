@@ -8,4 +8,4 @@ Static games site: Chess, Go, Backgammon, Solitaire.
 
 Deploy: the infra repo pins a commit of this repo in `nodes/l-euro-pilot/KIDOOBI_COMMIT`; the server copies `dist/` from that commit.
 
-Libraries (all permissive): chess.js (BSD-2), cm-chessboard (MIT), tenuki (MIT), boardgame.io (MIT), lucide-static (ISC), Manrope (OFL), card faces by Adrian Kennard (CC0).
+Libraries (all permissive): chess.js (BSD-2), cm-chessboard (MIT), tenuki (MIT), boardgame.io (MIT), lucide-static (ISC), Manrope (OFL), card faces generated with cards-lite (MIT), `npm run cards`.

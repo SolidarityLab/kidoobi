@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.svg=text --outfile=dist/app.js && esbuild src/chess-worker.js --bundle --minify --format=iife --target=es2020 --outfile=dist/chess-worker.js"
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.svg=text --outfile=dist/app.js && esbuild src/chess-worker.js --bundle --minify --format=iife --target=es2020 --outfile=dist/chess-worker.js",
+    "cards": "node scripts/cards.cjs"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +20,7 @@
     "tenuki": "^0.3.1"
   },
   "devDependencies": {
+    "cards-lite": "^0.1.0",
     "puppeteer-core": "^26.2.0"
   },
   "private": true

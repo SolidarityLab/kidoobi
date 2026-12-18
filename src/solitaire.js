@@ -1,7 +1,7 @@
 // Пасианс „Клондайк“: собствен код, без външни библиотеки.
 const SUITS = ["♠", "♥", "♦", "♣"]
 const red = s => s === "♥" || s === "♦"
-// Лица на картите: класическото тесте на Adrian Kennard (CC0), чрез пакета @letele/playing-cards.
+// Лица на картите: четирицветно тесте само с букви, генерирано с cards-lite (MIT), виж scripts/cards.cjs.
 const FILE = { "♠": "S", "♥": "H", "♦": "D", "♣": "C" }
 const RFILE = ["a", "2", "3", "4", "5", "6", "7", "8", "9", "10", "j", "q", "k"]
 const src = c => `cards/${FILE[c.s]}${RFILE[c.r]}.svg`

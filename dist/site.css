@@ -120,3 +120,4 @@ a.cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
 .cell.empty{color:var(--ink-subtle);opacity:.6}
 a.cell.empty:hover{opacity:1}
 @media(max-width:800px){.cell .count{top:6px;left:8px;font-size:11px}.cell .fresh{top:7px;right:7px;width:8px;height:8px}}
+.card.face{background:transparent}

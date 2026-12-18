@@ -38,7 +38,8 @@ import m2 from "lucide-static/icons/circle-arrow-out-up-right.svg"
 import m3 from "lucide-static/icons/rectangle-horizontal-play.svg"
 import m4 from "lucide-static/icons/lightbulb.svg"
 import m5 from "lucide-static/icons/chess-king.svg"
-const I = {"chess-king": m5, "lightbulb": m4, "map-pinned": m1, "circle-arrow-out-up-right": m2, "rectangle-horizontal-play": m3, "drama": n93, "chess-bishop": n94, "rocket": n97, "balloon": n98, "loader-pinwheel": n99, "circle-dot": n0, "brain": n1, "toy-brick": n2, "target": n3, "grid-3x3": n4, "lock": n5, "pencil": n6, "map": n7, "music": n8, "volleyball": n9, "scale": n10, "joystick": n11, "car": n12, "arrow-left": n13, "dice-1": i0, "dice-2": i1, "dice-3": i2, "dice-4": i3, "dice-5": i4, "dice-6": i5, "hand": i6, "house": i7, "chess-knight": i8, "dices": i9, "spade": i10, "circle": i11, "rotate-ccw": i12, "undo-2": i13, "crown": i14, "flag": i15}
+import m6 from "lucide-static/icons/crosshair.svg"
+const I = {"crosshair": m6, "chess-king": m5, "lightbulb": m4, "map-pinned": m1, "circle-arrow-out-up-right": m2, "rectangle-horizontal-play": m3, "drama": n93, "chess-bishop": n94, "rocket": n97, "balloon": n98, "loader-pinwheel": n99, "circle-dot": n0, "brain": n1, "toy-brick": n2, "target": n3, "grid-3x3": n4, "lock": n5, "pencil": n6, "map": n7, "music": n8, "volleyball": n9, "scale": n10, "joystick": n11, "car": n12, "arrow-left": n13, "dice-1": i0, "dice-2": i1, "dice-3": i2, "dice-4": i3, "dice-5": i4, "dice-6": i5, "hand": i6, "house": i7, "chess-knight": i8, "dices": i9, "spade": i10, "circle": i11, "rotate-ccw": i12, "undo-2": i13, "crown": i14, "flag": i15}
 // Иконите са Lucide (ISC), както е в дизайн системата.
 export function icon(name, cls = "kd-ico") {
   return (I[name] || "").replace(/<!--[\s\S]*?-->/g, "").replace("<svg", `<svg class="${cls}" aria-hidden="true"`).trim()

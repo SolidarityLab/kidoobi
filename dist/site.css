@@ -75,7 +75,7 @@ a.cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
 .pile .card{position:absolute;left:0;right:0;top:calc(var(--d)*clamp(6px,1.4vw,12px) + var(--u)*clamp(16px,3.8vw,34px))}
 .slot.gap{visibility:hidden}
 /* телефон и таблет */
-@media(max-width:1100px){.play{grid-template-columns:minmax(0,1fr)}.board-wrap{max-width:var(--board-max)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
  main{padding:var(--space-4)}
  .top{padding:var(--space-3) var(--space-4) 0}
@@ -83,7 +83,7 @@ a.cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
  .matrix{gap:var(--space-2)}
  .cell{font-size:12px;gap:var(--space-1);border-radius:var(--radius-md)}
 }
-@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}.kd-tile h3{font-size:16px;line-height:22px}}
 /* морски шах */
 .ttt-wrap{max-width:480px;background:var(--bg-000);border-radius:var(--radius-md);padding:var(--space-3)}
 .ttt-play{grid-template-columns:minmax(0,480px) var(--panel-width)}
@@ -93,4 +93,23 @@ a.cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
 .ttt-c.x{color:var(--accent)}.ttt-c.o{color:var(--ink)}
 .ttt-c.win{background:var(--accent-deep)}.ttt-c.win.x,.ttt-c.win.o{color:var(--ink)}
 .ttt-c:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
-@media(max-width:1100px){.ttt-play{grid-template-columns:minmax(0,1fr)}}
+
+/* шахматен часовник */
+.board-col{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.clock{align-self:flex-end;min-width:120px;padding:var(--space-1) var(--space-3);border-radius:var(--radius-sm);background:var(--bg-200);color:var(--ink-muted);font:700 24px/32px var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.clock.white{background:var(--bg-300)}
+.clock.on{background:var(--ink);color:var(--bg-000)}
+.clock.on.low{background:var(--accent);color:var(--on-accent)}
+.cm-chessboard .markers .marker-square{fill:var(--accent);opacity:.45}
+.kd-btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+
+/* адаптивност: дъската се побира по височина, панелът е до нея, а под 860px отдолу */
+.play,.ttt-play{display:flex;gap:var(--space-6);align-items:flex-start}
+.play>:first-child{flex:1 1 auto;width:100%;max-width:min(var(--board-max),max(300px,calc(100svh - 200px)))}
+.play>.board-col{max-width:min(var(--board-max),max(300px,calc(100svh - 260px)))}
+.play>.board-wrap:has(.tabla){max-width:min(980px,max(300px,calc((100svh - 200px)*1.46)))}
+.ttt-play>.ttt-wrap{max-width:min(480px,max(280px,calc(100svh - 220px)))}
+.play>.panel{flex:0 0 var(--panel-width)}
+.matrix{max-width:min(760px,max(300px,calc(100svh - 130px)))}
+@media(max-width:860px) and (orientation:portrait){.play,.ttt-play{flex-direction:column;align-items:stretch}.play>:first-child{align-self:center}.play>.panel{flex:none;width:100%}}
+@media(orientation:landscape) and (max-height:520px){.matrix{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none;margin-top:var(--space-3)}.vhead{margin-bottom:var(--space-3)}}

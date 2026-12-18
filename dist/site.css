@@ -84,3 +84,13 @@ a.cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
  .cell{font-size:12px;gap:var(--space-1);border-radius:var(--radius-md)}
 }
 @media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}}
+/* морски шах */
+.ttt-wrap{max-width:480px;background:var(--bg-000);border-radius:var(--radius-md);padding:var(--space-3)}
+.ttt-play{grid-template-columns:minmax(0,480px) var(--panel-width)}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:var(--space-2);aspect-ratio:1}
+.ttt-c{border:0;aspect-ratio:1;min-height:0;border-radius:var(--radius-md);background:var(--bg-200);font:800 clamp(40px,12vw,96px)/1 var(--font-display);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ttt-c:not(:disabled):hover{background:var(--bg-300)}.ttt-c:disabled{cursor:default}
+.ttt-c.x{color:var(--accent)}.ttt-c.o{color:var(--ink)}
+.ttt-c.win{background:var(--accent-deep)}.ttt-c.win.x,.ttt-c.win.o{color:var(--ink)}
+.ttt-c:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+@media(max-width:1100px){.ttt-play{grid-template-columns:minmax(0,1fr)}}

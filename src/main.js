@@ -2,11 +2,12 @@ import { mountChess } from "./chess.js"
 import { mountGo } from "./go.js"
 import { mountBackgammon } from "./backgammon.js"
 import { mountSolitaire } from "./solitaire.js"
+import { mountTicTacToe } from "./tictactoe.js"
 import { fillIcons, icon } from "./icons.js"
 import { SECTIONS } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe }
   const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
   const matrix = document.querySelector(".matrix")

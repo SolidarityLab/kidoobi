@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.svg=text --outfile=dist/app.js && esbuild src/chess-worker.js --bundle --minify --format=iife --target=es2020 --outfile=dist/chess-worker.js",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.svg=text --outfile=dist/app.js && esbuild src/chess-worker.js --bundle --minify --format=iife --target=es2020 --outfile=dist/chess-worker.js && esbuild src/plo-worker.js --bundle --minify --format=iife --target=es2020 --outfile=dist/plo-worker.js",
     "cards": "node scripts/cards.cjs"
   },
   "keywords": [],

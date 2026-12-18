@@ -1,6 +1,6 @@
 # kidoobi.io
 
-Static games site: Chess, Go, Backgammon, Solitaire.
+Static games site: Chess, Go, Backgammon, Solitaire, PLO Sit & Go (play money, 5 bots).
 
 - `src/` — game code (ES modules)
 - `dist/` — the built site, served as-is from `/srv/kidoobi` on the server

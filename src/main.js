@@ -2,22 +2,37 @@ import { mountChess } from "./chess.js"
 import { mountGo } from "./go.js"
 import { mountBackgammon } from "./backgammon.js"
 import { mountSolitaire } from "./solitaire.js"
-import { fillIcons } from "./icons.js"
+import { fillIcons, icon } from "./icons.js"
+import { SECTIONS } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, cards: mountSolitaire }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire }
+  const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
+  const matrix = document.querySelector(".matrix")
+  matrix.innerHTML = SECTIONS.map(s => s
+    ? `<a class="cell" href="#${s.id}">${icon(s.icon, "cell-ico")}<span>${s.name.replace("&", "&amp;")}</span></a>`
+    : `<div class="cell locked" role="img" aria-label="No bets" title="No bets">${icon("lock", "cell-ico")}</div>`).join("")
+  const pool = document.getElementById("game-tiles")
+  const sec = document.querySelector('[data-view="section"]')
+  function showSection(s) {
+    sec.querySelector("h1").textContent = s.name
+    const list = sec.querySelector(".tiles")
+    list.querySelectorAll("[data-game]").forEach(t => pool.append(t))
+    s.games.forEach(g => list.append(pool.querySelector(`[data-game="${g}"]`)))
+    sec.querySelector(".soon").hidden = s.games.length > 0
+  }
   function route() {
     const id = location.hash.slice(1)
-    const view = games[id] ? id : "home"
+    const view = games[id] ? id : byId[id] ? "section" : "home"
+    if (view === "section") showSection(byId[id])
     document.querySelectorAll("[data-view]").forEach(v => { v.hidden = v.dataset.view !== view })
-    document.querySelectorAll("nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + view ? "page" : "false"))
     if (games[view] && !mounted[view]) {
       mounted[view] = true
       try { games[view](document.querySelector(`[data-view="${view}"] .game`)) }
       catch (e) { document.querySelector(`[data-view="${view}"] .game`).textContent = "Failed to load: " + e.message }
     }
-    if (view !== "home") window.scrollTo(0, 0)
+    window.scrollTo(0, 0)
   }
   fillIcons()
   new MutationObserver(() => fillIcons()).observe(document.body, { childList: true, subtree: true })

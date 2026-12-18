@@ -9,11 +9,19 @@ import { mountPuzzles } from "./sgtpuzzles.js"
 import { mountQuiz } from "./quiz.js"
 import { mountLudo } from "./ludo.js"
 import { mountRacer } from "./racer.js"
+import { mountSnake } from "./snake.js"
+import { mountPong } from "./pong.js"
+import { mountAim } from "./aim.js"
+import { mountBlockPuzzle } from "./blockpuzzle.js"
+import { mountEcho } from "./echo.js"
+import { mountCharades } from "./charades.js"
+import { mountWerewolf } from "./werewolf.js"
+import { mountMaze } from "./maze.js"
 import { fillIcons, icon } from "./icons.js"
 import { SECTIONS, FRESH } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze }
   const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
   const matrix = document.querySelector(".matrix")

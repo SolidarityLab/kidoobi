@@ -43,11 +43,26 @@ import { mountWhoAmI } from "./whoami.js"
 import { mountCheckers } from "./checkers.js"
 import { mountDrums } from "./drums.js"
 import { mountDungeon } from "./dungeon.js"
+import { mountShipCaptain } from "./shipcaptain.js"
+import { mountCrazyEights } from "./crazyeights.js"
+import { mountReversi } from "./reversi.js"
+import { mountAnagrams } from "./anagrams.js"
+import { mountCodebreaker } from "./codebreaker.js"
+import { mountBalloons } from "./balloons.js"
+import { mountStack } from "./stack.js"
+import { mountReaction } from "./reaction.js"
+import { mountMiniGolf } from "./minigolf.js"
+import { mountHighway } from "./highway.js"
+import { mountRunner } from "./runner.js"
+import { mountStoryDice } from "./storydice.js"
+import { mountPegs } from "./pegs.js"
+import { mountEarTrainer } from "./eartrainer.js"
+import { mountLighthouse } from "./lighthouse.js"
 import { fillIcons, icon } from "./icons.js"
 import { SECTIONS, FRESH } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze, "yacht": mountYacht, "fourinrow": mountFourInRow, "capitals": mountCapitals, "whack": mountWhack, "2048": mount2048, "sketch": mountSketch, "penalty": mountPenalty, "dragrace": mountDragRace, "bricks": mountBricks, "oddone": mountOddOne, "piano": mountPiano, "treasure": mountTreasure, "pig": mountPig, "freecell": mountFreeCell, "snakesladders": mountSnakesLadders, "mathsprint": mountMathSprint, "darts": mountDarts, "falling": mountFalling, "hotpotato": mountHotPotato, "hoops": mountHoops, "slotracer": mountSlotRacer, "meteors": mountMeteors, "whoami": mountWhoAmI, "checkers": mountCheckers, "drums": mountDrums, "dungeon": mountDungeon }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze, "yacht": mountYacht, "fourinrow": mountFourInRow, "capitals": mountCapitals, "whack": mountWhack, "2048": mount2048, "sketch": mountSketch, "penalty": mountPenalty, "dragrace": mountDragRace, "bricks": mountBricks, "oddone": mountOddOne, "piano": mountPiano, "treasure": mountTreasure, "pig": mountPig, "freecell": mountFreeCell, "snakesladders": mountSnakesLadders, "mathsprint": mountMathSprint, "darts": mountDarts, "falling": mountFalling, "hotpotato": mountHotPotato, "hoops": mountHoops, "slotracer": mountSlotRacer, "meteors": mountMeteors, "whoami": mountWhoAmI, "checkers": mountCheckers, "drums": mountDrums, "dungeon": mountDungeon, "shipcaptain": mountShipCaptain, "crazyeights": mountCrazyEights, "reversi": mountReversi, "anagrams": mountAnagrams, "codebreaker": mountCodebreaker, "balloons": mountBalloons, "stack": mountStack, "reaction": mountReaction, "minigolf": mountMiniGolf, "highway": mountHighway, "runner": mountRunner, "storydice": mountStoryDice, "pegs": mountPegs, "eartrainer": mountEarTrainer, "lighthouse": mountLighthouse }
   const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
   const matrix = document.querySelector(".matrix")

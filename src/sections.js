@@ -6,3 +6,6 @@ export const SECTIONS = [
   ["party", "Party", "balloon"], ["sport", "Sport", "volleyball"], ["racing", "Racing", "rocket"], ["arcade", "Arcade", "joystick"],
   ["roles", "Roles", "drama"], ["pieces", "Pieces", "chess-king", ["chess"]], ["music", "Music", "music"], ["adventure", "Adventure", "rectangle-horizontal-play"],
 ].map(s => s && { id: s[0], name: s[1], icon: s[2], games: s[3] || [] })
+
+// Секции с нова игра или промоция: точка в акцентния цвят на плочката.
+export const FRESH = ["logic"]

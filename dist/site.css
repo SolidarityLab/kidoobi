@@ -113,3 +113,10 @@ a.cell:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
 .matrix{max-width:min(760px,max(300px,calc(100svh - 130px)))}
 @media(max-width:860px) and (orientation:portrait){.play,.ttt-play{flex-direction:column;align-items:stretch}.play>:first-child{align-self:center}.play>.panel{flex:none;width:100%}}
 @media(orientation:landscape) and (max-height:520px){.matrix{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none;margin-top:var(--space-3)}.vhead{margin-bottom:var(--space-3)}}
+/* индекс на секциите: брой игри, точка за нова игра или промоция, празните са приглушени */
+.cell{position:relative}
+.cell .count{position:absolute;top:10px;left:12px;font:700 13px/1 var(--font-sans);color:var(--ink-subtle)}
+.cell .fresh{position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg-200)}
+.cell.empty{color:var(--ink-subtle);opacity:.6}
+a.cell.empty:hover{opacity:1}
+@media(max-width:800px){.cell .count{top:6px;left:8px;font-size:11px}.cell .fresh{top:7px;right:7px;width:8px;height:8px}}

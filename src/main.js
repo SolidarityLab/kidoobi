@@ -4,7 +4,7 @@ import { mountBackgammon } from "./backgammon.js"
 import { mountSolitaire } from "./solitaire.js"
 import { mountTicTacToe } from "./tictactoe.js"
 import { fillIcons, icon } from "./icons.js"
-import { SECTIONS } from "./sections.js"
+import { SECTIONS, FRESH } from "./sections.js"
 
 {
   const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe }
@@ -12,7 +12,7 @@ import { SECTIONS } from "./sections.js"
   const mounted = {}
   const matrix = document.querySelector(".matrix")
   matrix.innerHTML = SECTIONS.map(s => s
-    ? `<a class="cell" href="#${s.id}">${icon(s.icon, "cell-ico")}<span>${s.name.replace("&", "&amp;")}</span></a>`
+    ? `<a class="cell${s.games.length ? "" : " empty"}" href="#${s.id}">${s.games.length ? `<b class="count" aria-label="${s.games.length} games">${s.games.length}</b>` : ""}${FRESH.includes(s.id) ? `<i class="fresh" aria-label="New"></i>` : ""}${icon(s.icon, "cell-ico")}<span>${s.name.replace("&", "&amp;")}</span></a>`
     : `<div class="cell locked" role="img" aria-label="No bets" title="No bets">${icon("lock", "cell-ico")}</div>`).join("")
   const pool = document.getElementById("game-tiles")
   const sec = document.querySelector('[data-view="section"]')

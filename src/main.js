@@ -29,11 +29,25 @@ import { mountBricks } from "./bricks.js"
 import { mountOddOne } from "./oddone.js"
 import { mountPiano } from "./piano.js"
 import { mountTreasure } from "./treasure.js"
+import { mountPig } from "./pig.js"
+import { mountFreeCell } from "./freecell.js"
+import { mountSnakesLadders } from "./snakesladders.js"
+import { mountMathSprint } from "./mathsprint.js"
+import { mountDarts } from "./darts.js"
+import { mountFalling } from "./falling.js"
+import { mountHotPotato } from "./hotpotato.js"
+import { mountHoops } from "./hoops.js"
+import { mountSlotRacer } from "./slotracer.js"
+import { mountMeteors } from "./meteors.js"
+import { mountWhoAmI } from "./whoami.js"
+import { mountCheckers } from "./checkers.js"
+import { mountDrums } from "./drums.js"
+import { mountDungeon } from "./dungeon.js"
 import { fillIcons, icon } from "./icons.js"
 import { SECTIONS, FRESH } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze, "yacht": mountYacht, "fourinrow": mountFourInRow, "capitals": mountCapitals, "whack": mountWhack, "2048": mount2048, "sketch": mountSketch, "penalty": mountPenalty, "dragrace": mountDragRace, "bricks": mountBricks, "oddone": mountOddOne, "piano": mountPiano, "treasure": mountTreasure }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze, "yacht": mountYacht, "fourinrow": mountFourInRow, "capitals": mountCapitals, "whack": mountWhack, "2048": mount2048, "sketch": mountSketch, "penalty": mountPenalty, "dragrace": mountDragRace, "bricks": mountBricks, "oddone": mountOddOne, "piano": mountPiano, "treasure": mountTreasure, "pig": mountPig, "freecell": mountFreeCell, "snakesladders": mountSnakesLadders, "mathsprint": mountMathSprint, "darts": mountDarts, "falling": mountFalling, "hotpotato": mountHotPotato, "hoops": mountHoops, "slotracer": mountSlotRacer, "meteors": mountMeteors, "whoami": mountWhoAmI, "checkers": mountCheckers, "drums": mountDrums, "dungeon": mountDungeon }
   const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
   const matrix = document.querySelector(".matrix")

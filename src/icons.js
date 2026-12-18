@@ -33,7 +33,8 @@ import n98 from "lucide-static/icons/bomb.svg"
 import n97 from "lucide-static/icons/rocket.svg"
 import n96 from "./icons/domino.svg"
 import n95 from "./icons/tictactoe.svg"
-const I = {"tictactoe": n95, "domino": n96, "rocket": n97, "bomb": n98, "loader-pinwheel": n99, "circle-dot": n0, "brain": n1, "toy-brick": n2, "target": n3, "grid-3x3": n4, "lock": n5, "pencil": n6, "map": n7, "music": n8, "volleyball": n9, "scale": n10, "joystick": n11, "car": n12, "arrow-left": n13, "dice-1": i0, "dice-2": i1, "dice-3": i2, "dice-4": i3, "dice-5": i4, "dice-6": i5, "hand": i6, "house": i7, "chess-knight": i8, "dices": i9, "spade": i10, "circle": i11, "rotate-ccw": i12, "undo-2": i13, "crown": i14, "flag": i15}
+import n94 from "lucide-static/icons/chess-bishop.svg"
+const I = {"chess-bishop": n94, "tictactoe": n95, "domino": n96, "rocket": n97, "bomb": n98, "loader-pinwheel": n99, "circle-dot": n0, "brain": n1, "toy-brick": n2, "target": n3, "grid-3x3": n4, "lock": n5, "pencil": n6, "map": n7, "music": n8, "volleyball": n9, "scale": n10, "joystick": n11, "car": n12, "arrow-left": n13, "dice-1": i0, "dice-2": i1, "dice-3": i2, "dice-4": i3, "dice-5": i4, "dice-6": i5, "hand": i6, "house": i7, "chess-knight": i8, "dices": i9, "spade": i10, "circle": i11, "rotate-ccw": i12, "undo-2": i13, "crown": i14, "flag": i15}
 // Иконите са Lucide (ISC), както е в дизайн системата.
 export function icon(name, cls = "kd-ico") {
   return (I[name] || "").replace(/<!--[\s\S]*?-->/g, "").replace("<svg", `<svg class="${cls}" aria-hidden="true"`).trim()

@@ -17,11 +17,23 @@ import { mountEcho } from "./echo.js"
 import { mountCharades } from "./charades.js"
 import { mountWerewolf } from "./werewolf.js"
 import { mountMaze } from "./maze.js"
+import { mountYacht } from "./yacht.js"
+import { mountFourInRow } from "./fourinrow.js"
+import { mountCapitals } from "./capitals.js"
+import { mountWhack } from "./whack.js"
+import { mount2048 } from "./g2048.js"
+import { mountSketch } from "./sketch.js"
+import { mountPenalty } from "./penalty.js"
+import { mountDragRace } from "./dragrace.js"
+import { mountBricks } from "./bricks.js"
+import { mountOddOne } from "./oddone.js"
+import { mountPiano } from "./piano.js"
+import { mountTreasure } from "./treasure.js"
 import { fillIcons, icon } from "./icons.js"
 import { SECTIONS, FRESH } from "./sections.js"
 
 {
-  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze }
+  const games = { chess: mountChess, go: mountGo, backgammon: mountBackgammon, solitaire: mountSolitaire, tictactoe: mountTicTacToe, plo: mountPLO, chesspuzzles: mountChessPuzzles, puzzles: mountPuzzles, trivia: mountQuiz, ludo: mountLudo, racer: mountRacer, snake: mountSnake, pong: mountPong, aim: mountAim, blockpuzzle: mountBlockPuzzle, echo: mountEcho, charades: mountCharades, werewolf: mountWerewolf, maze: mountMaze, "yacht": mountYacht, "fourinrow": mountFourInRow, "capitals": mountCapitals, "whack": mountWhack, "2048": mount2048, "sketch": mountSketch, "penalty": mountPenalty, "dragrace": mountDragRace, "bricks": mountBricks, "oddone": mountOddOne, "piano": mountPiano, "treasure": mountTreasure }
   const byId = Object.fromEntries(SECTIONS.filter(Boolean).map(s => [s.id, s]))
   const mounted = {}
   const matrix = document.querySelector(".matrix")

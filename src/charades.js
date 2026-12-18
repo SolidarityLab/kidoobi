@@ -1,6 +1,6 @@
 // Charades: one player acts out the word, the group guesses before time runs out. Own word lists.
 import { store } from "./kit.js"
-const WORDS = {
+export const WORDS = {
   Animals: "cat dog horse elephant giraffe monkey penguin kangaroo snake frog rabbit lion tiger bear shark dolphin eagle owl chicken duck cow pig sheep crab spider butterfly bee mouse camel octopus turtle crocodile bat squirrel peacock flamingo gorilla".split(" "),
   Actions: "swimming|dancing|sleeping|cooking|driving|running|jumping|reading|writing|singing|laughing|crying|painting|fishing|skiing|surfing|climbing|sneezing|yawning|juggling|knitting|typing|whistling|clapping|boxing|rowing|digging|sweeping|shaving|brushing teeth|taking a selfie".split("|"),
   Objects: "umbrella guitar telephone camera scissors ladder toothbrush pillow mirror candle bicycle balloon hammer piano clock backpack key lamp kite sandwich newspaper wallet glasses helmet broom bucket rope tent compass".split(" "),

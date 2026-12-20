@@ -1,0 +1,13 @@
+{
+  "name": "kidoobi-backend",
+  "private": true,
+  "type": "module",
+  "description": "kidoobi.io backend: PLO board-tree DB and API",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build-db": "for w in 0 1 2 3; do node boardtree/build.mjs ${OUT:-db} $w 4 & done; wait; node boardtree/merge.mjs ${OUT:-db}",
+    "verify": "node boardtree/verify.mjs ${OUT:-db} 60"
+  },
+  "license": "UNLICENSED"
+}

@@ -63,7 +63,7 @@ export function pct(h) {
 // ---------- reading opponents from the hand history ----------
 // The passport of each player, from the hand history: how often he bets an unopened street after the flop,
 // how often he folds when bet into after the flop, how many hands he plays (VPIP) and raises (PFR) preflop.
-function readStats(s) {
+export function readStats(s) {
   const st = {}
   const get = n => st[n] ??= { o: 0, b: 0, fb: 0, ff: 0, hn: 0, vp: 0, pr: 0 }
   for (const h of (s.hands || []).slice(-300)) {
@@ -88,14 +88,14 @@ function readStats(s) {
 }
 const PW = 12
 const rate = (num, den, prior) => (num + prior * PW) / (den + PW)
-const passport = (st, name) => {
+export const passport = (st, name) => {
   const x = st[name] || { o: 0, b: 0, fb: 0, ff: 0, hn: 0, vp: 0, pr: 0 }
   return { bet: rate(x.b, x.o, 0.35), fold: rate(x.ff, x.fb, 0.4), vpip: rate(x.vp, x.hn, 0.35), pfr: rate(x.pr, x.hn, 0.2) }
 }
 
 // preflop range of an opponent from what he did preflop in this hand (minimum percentile), sized by his VPIP/PFR
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
-function preRange(s, seat, pp) {
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
+export function preRange(s, seat, pp) {
   let raises = 0, mine = null
   for (const a of s.cur.actions) {
     if (a.street !== "preflop") continue
@@ -109,7 +109,7 @@ function preRange(s, seat, pp) {
   return 1 - clamp(pp.vpip * (raises >= 2 ? 0.6 : 1.1), 0.12, 0.85) // a caller
 }
 // postflop aggression of an opponent in this hand: list of streets where he bet or raised
-function aggr(s, seat) {
+export function aggr(s, seat) {
   return s.cur.actions.filter(a => a.seat === seat && a.street !== "preflop" && (a.type === "bet" || a.type === "raise")).length
 }
 

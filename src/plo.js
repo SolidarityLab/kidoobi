@@ -11,6 +11,7 @@ const cardSrc = c => `cards/${"SHDC"[c & 3]}${RFILE[c >> 2]}.svg`
 const cardAlt = c => P.cardStr(c).replace("T", "10")
 const STORE = "kidoobi-plo-v0"
 
+import { botDecide1 } from "./plo-bot1.js"
 export function mountPLO(root) {
   root.innerHTML = `
     <div class="play plo">
@@ -110,7 +111,7 @@ export function mountPLO(root) {
     const g = game, delay = s.players[0].out ? 120 : +$("speed").value
     timer = setTimeout(async () => {
       const snap = JSON.parse(JSON.stringify(s))
-      const d = await ask({ kind: "bot", s: snap }, () => P.botDecide(s))
+      const d = await ask({ kind: "bot", s: snap }, () => s.difficulty === "easy" ? P.botDecide(s) : botDecide1(s))
       if (g !== game || s.handOver || s.players[s.toAct] !== p) return
       P.act(s, d)
       loop()

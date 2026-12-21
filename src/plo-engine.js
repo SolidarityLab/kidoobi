@@ -13,7 +13,7 @@ export const PERSONAS = {
   blue:   { name: 'Blue',   style: 'Calling station',  loose: 0.03,  aggr: 0.15, bluff: 0.03, callK: 0.75 },
   violet: { name: 'Violet', style: 'Rock',             loose: -0.07, aggr: 0.40, bluff: 0.02, callK: 1.15 },
 }
-export const DIFF = { easy: { samples: 90, noise: 0.09 }, normal: { samples: 260, noise: 0.04 }, hard: { samples: 600, noise: 0 } }
+export const DIFF = { easy: { samples: 90, noise: 0.09 }, normal: { samples: 260, noise: 0.04 }, hard: { samples: 600, noise: 0.06 } }
 const HOLE2 = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]
 const BOARD3 = [[0, 1, 2], [0, 1, 3], [0, 1, 4], [0, 2, 3], [0, 2, 4], [0, 3, 4], [1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]
 

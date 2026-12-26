@@ -8,4 +8,4 @@ export const SECTIONS = [
 ].map(s => s && { id: s[0], name: s[1], icon: s[2], games: s[3] || [] })
 
 // Секции с нова игра или промоция: точка в акцентния цвят на плочката.
-export const FRESH = ["dice", "cards", "board", "quiz", "logic", "target", "blocks", "party", "sport", "racing", "arcade", "roles", "pieces", "music", "adventure"]
+export const FRESH = ["cards", "pieces"]

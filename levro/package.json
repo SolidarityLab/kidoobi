@@ -1,0 +1,18 @@
+{
+  "name": "levro-wallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Levro: a wallet for cards and rights that lives on the person's phone",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "lucide-static": "^1.96.0",
+    "zxing-wasm": "^3.1.9"
+  }
+}

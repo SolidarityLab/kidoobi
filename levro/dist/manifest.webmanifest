@@ -1,0 +1,24 @@
+{
+  "name": "Левро",
+  "short_name": "Левро",
+  "description": "Билети, ваучери, членства и карти на едно място. Пазят се само на твоя телефон.",
+  "lang": "bg",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff3f1",
+  "theme_color": "#eff3f1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Добави карта", "url": "./#dobavi" }],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "file", "accept": ["image/*", ".pkpass", ".pkpasses", "application/vnd.apple.pkpass", "application/vnd.apple.pkpasses"] }] }
+  }
+}

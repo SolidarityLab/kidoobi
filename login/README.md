@@ -52,6 +52,9 @@ reachable directly. One process only, because logins under way live in memory.
 The number of a person at a site is derived from the host of the redirect address. Changing that host
 changes the numbers, unless `sector_identifier_uri` is set.
 
+The image also holds the demo site: `node demo/server.mjs` with `NAME`, `ORIGIN`, `ISSUER`,
+`CLIENT_ID` and `CLIENT_SECRET`.
+
 ## Not done yet
 
 - adding a second device while the first still works (today: the recovery code, which replaces the old keys);

@@ -3,26 +3,30 @@ const TEXT = {
     title: 'Login with Levro', to: 'You are entering', gets: 'The site receives a number that only it knows. No name, no email.',
     login: 'Continue with fingerprint', register: 'First time here', recover: 'Lost phone', cancel: 'Cancel',
     note: 'Your fingerprint or face stays on your device.',
-    codeLabel: 'Recovery code', codeUse: 'Set up this device', back: 'Back',
-    saveTitle: 'Save your recovery code',
-    save: 'If you lose your phone, this code is the only way back. It is shown once.', saved: 'I saved it, continue',
+    codeLabel: 'Spare code', codeUse: 'Set up this device', back: 'Back',
+    saveTitle: 'Spare code, in case you lose this phone',
+    save: 'You do not need it to log in. The key is already on this phone and your fingerprint unlocks it.',
+    saveWhy: 'If the phone is lost, this code sets up a new one. Keep it somewhere else, for example on paper. It is shown once.',
+    saved: 'I saved it, continue',
     expired: 'This login has expired. Go back to the site and try again.',
     failed: 'This login could not be completed. Go back to the site and try again.',
     unknown_key: 'This node does not know that key. Choose “First time here”.',
-    unknown_code: 'This recovery code is not valid.', not_verified: 'The device did not confirm. Try again.',
+    unknown_code: 'This spare code is not valid.', not_verified: 'The device did not confirm. Try again.',
     unsupported: 'This browser does not support passkeys.',
   },
   bg: {
     title: 'Вход с Левро', to: 'Влизаш в', gets: 'Сайтът получава номер, който знае само той. Без име и без имейл.',
     login: 'Продължи с отпечатък', register: 'За първи път съм тук', recover: 'Загубен телефон', cancel: 'Отказ',
     note: 'Отпечатъкът или лицето остават в твоето устройство.',
-    codeLabel: 'Код за възстановяване', codeUse: 'Настрой това устройство', back: 'Назад',
-    saveTitle: 'Запази кода за възстановяване',
-    save: 'Ако загубиш телефона, този код е единственият път обратно. Показва се само веднъж.', saved: 'Запазих го, продължи',
+    codeLabel: 'Резервен код', codeUse: 'Настрой това устройство', back: 'Назад',
+    saveTitle: 'Резервен код, ако загубиш телефона',
+    save: 'За влизане не ти трябва. Ключът вече е на този телефон и се отключва с отпечатъка ти.',
+    saveWhy: 'Ако загубиш телефона, с този код настройваш нов. Пази го другаде, например на хартия. Показва се само веднъж.',
+    saved: 'Запазих го, продължи',
     expired: 'Времето за този вход изтече. Върни се в сайта и опитай отново.',
     failed: 'Входът не може да завърши. Върни се в сайта и опитай отново.',
     unknown_key: 'Този възел не познава ключа. Избери „За първи път съм тук“.',
-    unknown_code: 'Кодът за възстановяване не е валиден.', not_verified: 'Устройството не потвърди. Опитай отново.',
+    unknown_code: 'Резервният код не е валиден.', not_verified: 'Устройството не потвърди. Опитай отново.',
     unsupported: 'Този браузър не поддържа ключове за достъп.',
   },
 };
@@ -59,7 +63,7 @@ export function loginPage(accept, { uid, site, host }) {
     <button id="back" class="link">${t.back}</button>
   </section>
   <section id="save" hidden>
-    <h2>${t.saveTitle}</h2><p>${t.save}</p><output id="new-code"></output>
+    <h2>${t.saveTitle}</h2><p>${t.save}</p><p>${t.saveWhy}</p><output id="new-code"></output>
     <button id="saved" class="main">${t.saved}</button>
   </section>
   <p id="message" role="alert"></p>

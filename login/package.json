@@ -1,0 +1,21 @@
+{
+  "name": "levro-login",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Login with Levro: a passkey login node that speaks OpenID Connect",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node demo/run.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "oidc-provider": "9.16.4",
+    "openid-client": "6.9.1"
+  }
+}
